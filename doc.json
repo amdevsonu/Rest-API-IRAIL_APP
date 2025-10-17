@@ -1,0 +1,138 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "My API",
+		"description": "Spring Boot 3 + OpenAPI example",
+		"version": "1.0"
+	},
+	"servers": [
+		{
+			"url": "http://localhost:8080",
+			"description": "Generated server url"
+		}
+	],
+	"paths": {
+		"/ticket": {
+			"post": {
+				"tags": [
+					"erail-rest-controller"
+				],
+				"operationId": "bookTicket",
+				"requestBody": {
+					"content": {
+						"application/xml": {
+							"schema": {
+								"$ref": "#/components/schemas/Passenger"
+							}
+						},
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/Passenger"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"application/xml": {
+								"schema": {
+									"$ref": "#/components/schemas/Ticket"
+								}
+							},
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Ticket"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/ticket{ticketId}": {
+			"get": {
+				"tags": [
+					"erail-rest-controller"
+				],
+				"operationId": "getTicket",
+				"parameters": [
+					{
+						"name": "ticketId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/Ticket"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"Passenger": {
+				"type": "object",
+				"properties": {
+					"first_name": {
+						"type": "string"
+					},
+					"last_name": {
+						"type": "string"
+					},
+					"date_of_journey": {
+						"type": "string"
+					},
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"train_no": {
+						"type": "string"
+					}
+				}
+			},
+			"Ticket": {
+				"type": "object",
+				"properties": {
+					"ticket_id": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"train_no": {
+						"type": "string"
+					},
+					"tkt_price": {
+						"type": "string"
+					},
+					"tkt_status": {
+						"type": "string"
+					}
+				}
+			}
+		}
+	}
+}
